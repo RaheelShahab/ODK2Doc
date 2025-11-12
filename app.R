@@ -147,8 +147,12 @@ server <- function(input, output) {
     
     downloadHandler(
       
-      filename = "my-odk-form.docx",
-        
+     # filename = "my-odk-form.docx",
+     # output file name same as the input file name.
+      filename = function() {
+        paste0(tools::file_path_sans_ext(input$file1$name),".docx")
+        },
+
       content = function(file) {
           
         withProgress(message = "Please wait, while we convert your form.", {
